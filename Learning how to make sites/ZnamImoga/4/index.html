@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Canvas - Арт & Дизайн Showcase</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo">Digital Canvas</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#gallery">Галерия</a></li>
+                    <li><a href="#about">За нас</a></li>
+                    <li><a href="#contact">Контакт</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="favorites-icon-container">
+                    <i class="fas fa-heart favorites-icon"></i>
+                    <span class="favorites-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" id="hero">
+            <div class="hero-content">
+                <h1>Открий Вдъхновение</h1>
+                <p>Ексклузивна колекция от дигитално изкуство и дизайн.</p>
+                <a href="#gallery" class="btn btn-hero">Разгледай колекцията</a>
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery-section container">
+            <h2>Нашата Колекция</h2>
+
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">Всички</button>
+                <button class="filter-btn" data-filter="art">Изкуство</button>
+                <button class="filter-btn" data-filter="ui">UI/UX</button>
+                <button class="filter-btn" data-filter="photography">Фотография</button>
+                <button class="filter-btn" data-filter="typography">Типография</button>
+            </div>
+
+            <div class="gallery-grid">
+            </div>
+
+            <div class="load-more-container">
+                <button id="load-more-btn" class="btn btn-secondary">Зареди още</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Digital Canvas. Всички права запазени.</p>
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-behance"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-dribbble"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="asset-details-modal" class="modal">
+        <div class="modal-content asset-details-modal-content">
+            <span class="close-button" data-modal="asset-details"><i class="fas fa-times"></i></span>
+            <div class="asset-details-container">
+                <img src="" alt="Asset Image" class="asset-details-image">
+                <div class="asset-details-info">
+                    <h3 class="asset-details-name"></h3>
+                    <p class="asset-details-category"></p>
+                    <p class="asset-details-description"></p>
+                    <div class="asset-tags"></div>
+                    <button class="btn btn-primary add-to-favorites-details-btn"><i class="fas fa-heart"></i> Добави в
+                        любими</button>
+                    <button class="btn btn-secondary download-btn" disabled><i class="fas fa-download"></i> Изтегли
+                        (Демо)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="favorites-modal" class="modal">
+        <div class="modal-content favorites-modal-content">
+            <span class="close-button" data-modal="favorites"><i class="fas fa-times"></i></span>
+            <h2>Ваши Любими Активи</h2>
+            <div class="favorites-items">
+                <p class="empty-favorites-message">Нямате любими активи.</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary continue-Browse-btn">Продължи да разглеждаш</button>
+                <button class="btn btn-danger clear-favorites-btn"><i class="fas fa-trash-alt"></i> Изчисти
+                    любими</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-area"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

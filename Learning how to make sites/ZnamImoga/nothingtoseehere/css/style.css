@@ -1,0 +1,964 @@
+/* --- CSS Reset / Normalize --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    /* Много важно за "pixel perfect" размери и отстояния */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Open Sans', sans-serif;
+    /* Основен шрифт, вземете от Figma */
+    color: var(--text-color-dark);
+    line-height: 1.6;
+    /* За по-добра четимост */
+    -webkit-font-smoothing: antialiased;
+    /* За по-гладки шрифтове */
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg-color-light);
+}
+
+/* --- CSS Променливи (Variables) --- */
+/* Дефинирайте цветове, шрифтове, отстояния от Figma */
+:root {
+    --primary-color: #007bff;
+    /* Основен цвят на бранда */
+    --primary-color-hover: #0056b3;
+    --secondary-color: #6c757d;
+    --secondary-color-hover: #5a6268;
+    --text-color-dark: #343a40;
+    --text-color-light: #f8f9fa;
+    --bg-color-light: #f8f9fa;
+    --bg-color-dark: #212529;
+    --border-color: #dee2e6;
+    --card-bg: #ffffff;
+
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 48px;
+    --spacing-xl: 80px;
+
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+}
+
+/* --- Общи стилове --- */
+.container {
+    max-width: 1200px;
+    /* Типична ширина на съдържанието, вземете от Figma */
+    margin: 0 auto;
+    /* Центриране на съдържанието */
+    padding: 0 var(--spacing-sm);
+    /* Малки отстояния отстрани за мобилни */
+}
+
+@media (min-width: 768px) {
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        padding: 0 var(--spacing-lg);
+    }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--text-color-dark);
+    line-height: 1.2;
+    margin-top: 0;
+    margin-bottom: var(--spacing-sm);
+}
+
+h1 {
+    font-size: 2.8rem;
+}
+
+/* Вземете точните размери от Figma */
+h2 {
+    font-size: 2.2rem;
+}
+
+h3 {
+    font-size: 1.8rem;
+}
+
+p {
+    margin-bottom: var(--spacing-sm);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus {
+    color: var(--primary-color-hover);
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    /* Запазва пропорциите */
+    display: block;
+    /* Премахва допълнителен space под изображение */
+}
+
+/* Бутони */
+.button {
+    display: inline-block;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    font-family: var(--font-heading);
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.primary-button {
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    border: 1px solid var(--primary-color);
+}
+
+.primary-button:hover,
+.primary-button:focus {
+    background-color: var(--primary-color-hover);
+    border-color: var(--primary-color-hover);
+    color: var(--text-color-light);
+    text-decoration: none;
+}
+
+.secondary-button {
+    background-color: var(--secondary-color);
+    color: var(--text-color-light);
+    border: 1px solid var(--secondary-color);
+}
+
+.secondary-button:hover,
+.secondary-button:focus {
+    background-color: var(--secondary-color-hover);
+    border-color: var(--secondary-color-hover);
+    color: var(--text-color-light);
+    text-decoration: none;
+}
+
+/* Скриване на елементи за екранни четци */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* --- Header --- */
+.main-header {
+    background-color: var(--card-bg);
+    padding: var(--spacing-sm) 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    /* За мобилни, да може да се пренесе на нов ред */
+}
+
+.main-header .logo img {
+    height: 40px;
+    /* Задайте височина според Figma */
+    width: auto;
+}
+
+.main-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    /* Flexbox за хоризонтална навигация */
+    gap: var(--spacing-sm);
+    /* Разстояние между елементите на навигацията */
+}
+
+.main-nav a {
+    color: var(--text-color-dark);
+    font-weight: 500;
+    padding: var(--spacing-xs);
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+    color: var(--primary-color);
+}
+
+/* Икона на количка в навигацията */
+.cart-icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    padding: var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.cart-icon {
+    width: 24px;
+    /* Размер на иконката */
+    height: 24px;
+    vertical-align: middle;
+}
+
+.cart-count {
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    min-width: 18px;
+    /* За да изглежда добре при 1 и 2 цифри */
+    text-align: center;
+    line-height: 1;
+    transform: translate(50%, -50%);
+}
+
+
+/* Мобилна навигация */
+.nav-toggle {
+    display: none;
+    /* Скрит по подразбиране на десктоп */
+    background: none;
+    border: none;
+    padding: var(--spacing-xs);
+    cursor: pointer;
+    z-index: 1001;
+    /* Над навигацията */
+}
+
+.nav-toggle .icon-bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-color-dark);
+    margin: 5px 0;
+    transition: transform 0.3s ease;
+}
+
+@media (max-width: 991px) {
+
+    /* За мобилни и таблети */
+    .main-header .container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        /* Вертикална навигация */
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        /* Под хедъра */
+        left: 0;
+        background-color: var(--card-bg);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        padding: var(--spacing-sm) 0;
+        transform: translateY(-100%);
+        /* Скрита по подразбиране */
+        opacity: 0;
+        visibility: hidden;
+        transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .main-nav ul[data-visible="true"] {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .main-nav li {
+        text-align: center;
+        padding: var(--spacing-xs) 0;
+    }
+
+    .main-nav a {
+        padding: var(--spacing-xs) var(--spacing-md);
+        display: block;
+    }
+
+    /* Адаптиране на бутона за количка в мобилното меню */
+    .main-nav .cart-icon-button {
+        display: inline-flex;
+        /* Да остане на същия ред като другите li */
+        margin: auto;
+        /* Центриране в li */
+    }
+
+    .nav-toggle {
+        display: block;
+        /* Показва се на мобилни */
+    }
+
+    /* Анимация за toggle бутона */
+    .nav-toggle[aria-expanded="true"] .icon-bar:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .nav-toggle[aria-expanded="true"] .icon-bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-toggle[aria-expanded="true"] .icon-bar:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .search-form {
+        width: 100%;
+        /* Заема цяла ширина на мобилен */
+        order: 3;
+        /* За да се покаже под логото и навигацията */
+        margin-top: var(--spacing-sm);
+    }
+}
+
+
+.search-form {
+    display: flex;
+    gap: var(--spacing-xs);
+    margin-left: auto;
+    /* Избутва search-а вдясно на десктоп */
+}
+
+.search-form input[type="search"] {
+    padding: var(--spacing-xs);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    font-size: 1rem;
+    flex-grow: 1;
+    /* Позволява на полето да се разтяга */
+}
+
+.search-form button[type="submit"] {
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    border: none;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.search-form button[type="submit"]:hover {
+    background-color: var(--primary-color-hover);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background: url('../images/hero-bg.webp') no-repeat center center/cover;
+    /* Фон от Figma */
+    color: var(--text-color-light);
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+    /* Отстояние от Figma */
+    min-height: 400px;
+    /* Минимална височина */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-section::before {
+    /* За наслоен цвят или затъмняване */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    /* Полупрозрачен overlay */
+    z-index: 1;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 2;
+    /* Над overlay */
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    /* Вземете от Figma */
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-color-light);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-color-light);
+}
+
+/* --- Product Section --- */
+.products-section,
+.categories-section,
+.about-section,
+.contact-section {
+    padding: var(--spacing-lg) 0;
+    /* Равномерно отстояние между секциите */
+}
+
+.products-section h2,
+.categories-section h2,
+.about-section h2,
+.contact-section h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    font-size: 2.5rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* Адаптивен grid */
+    gap: var(--spacing-md);
+    /* Разстояние между продуктите */
+}
+
+.product-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    /* Фиксирана височина за изображенията */
+    object-fit: cover;
+    /* За да покрие цялата площ */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.product-card h3 {
+    font-size: 1.4rem;
+    margin: var(--spacing-sm) var(--spacing-sm) var(--spacing-xs);
+    font-weight: 600;
+}
+
+.product-card p {
+    font-size: 0.95rem;
+    color: var(--secondary-color);
+    margin: 0 var(--spacing-sm) var(--spacing-sm);
+    flex-grow: 1;
+    /* Позволява на описанието да заема повече място */
+}
+
+.product-card .price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0 var(--spacing-sm) var(--spacing-sm);
+}
+
+.product-card .add-to-cart {
+    width: calc(100% - 2 * var(--spacing-sm));
+    /* Пълна ширина, но с padding */
+    margin: 0 var(--spacing-sm) var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    align-self: center;
+    /* Центрира бутона */
+}
+
+/* --- Category Section --- */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.category-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    padding-bottom: var(--spacing-sm);
+    /* Отстояние под текста */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.category-card img {
+    width: 100%;
+    height: 180px;
+    /* Фиксирана височина за изображенията на категориите */
+    object-fit: cover;
+    margin-bottom: var(--spacing-sm);
+}
+
+.category-card h3 {
+    font-size: 1.5rem;
+    color: var(--text-color-dark);
+    margin: 0;
+}
+
+/* --- Form Styles --- */
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--spacing-md);
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.contact-form .form-group {
+    margin-bottom: var(--spacing-sm);
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 500;
+    color: var(--text-color-dark);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: var(--spacing-xs);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    /* Позволява само вертикално преоразмеряване */
+}
+
+.contact-form button[type="submit"] {
+    width: 100%;
+    padding: var(--spacing-sm);
+    font-size: 1.1rem;
+}
+
+/* --- Footer --- */
+.main-footer {
+    background-color: var(--bg-color-dark);
+    color: var(--text-color-light);
+    padding: var(--spacing-lg) 0 var(--spacing-md);
+}
+
+.footer-columns {
+    display: flex;
+    flex-wrap: wrap;
+    /* За адаптивност */
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    /* Разстояние между колоните */
+    margin-bottom: var(--spacing-lg);
+}
+
+.footer-column {
+    flex: 1;
+    /* Заема равно място */
+    min-width: 200px;
+    /* Минимална ширина на колона */
+}
+
+.footer-column h3 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.3rem;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: var(--spacing-xs);
+}
+
+.footer-column a {
+    color: var(--text-color-light);
+    transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+    color: var(--primary-color);
+}
+
+.social-links {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+}
+
+.social-links img {
+    width: 30px;
+    height: 30px;
+    filter: invert(100%);
+    /* За да направи иконите бели, ако са черни по подразбиране */
+    transition: transform 0.2s ease;
+}
+
+.social-links img:hover {
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0;
+}
+
+/* --- Modal Styles --- */
+.modal {
+    display: none;
+    /* Скрито по подразбиране */
+    position: fixed;
+    /* Остава на екрана при скрол */
+    z-index: 2000;
+    /* Над всичко останало */
+    left: 0;
+    top: 0;
+    width: 100%;
+    /* Цяла ширина */
+    height: 100%;
+    /* Цяла височина */
+    overflow: auto;
+    /* Позволява скрол, ако съдържанието е твърде голямо */
+    background-color: rgba(0, 0, 0, 0.6);
+    /* Полупрозрачен черен фон */
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+    /* Ефект на размазване на фона */
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+.modal.open {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    margin: auto;
+    /* Центриране */
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    /* Адаптивна ширина */
+    max-width: 600px;
+    /* Максимална ширина */
+    transform: translateY(-50px);
+    /* Лека анимация при отваряне */
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    /* За да не излиза извън екрана на по-малки устройства */
+}
+
+.modal.open .modal-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--text-color-dark);
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--secondary-color);
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+}
+
+.close-button:hover {
+    color: var(--text-color-dark);
+}
+
+.modal-body {
+    flex-grow: 1;
+    overflow-y: auto;
+    /* Скрол за съдържанието на кошницата */
+    padding-right: var(--spacing-xs);
+    /* За да не се залепя скролбара */
+    margin-bottom: var(--spacing-md);
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: var(--border-radius-sm);
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-details h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+    color: var(--text-color-dark);
+}
+
+.cart-item-details p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.cart-item-controls input[type="number"] {
+    width: 50px;
+    padding: 5px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    text-align: center;
+}
+
+.remove-item-button {
+    background-color: #dc3545;
+    color: var(--text-color-light);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.remove-item-button:hover {
+    background-color: #c82333;
+}
+
+.empty-cart-message {
+    text-align: center;
+    color: var(--secondary-color);
+    padding: var(--spacing-md);
+}
+
+.cart-summary {
+    text-align: right;
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--border-color);
+    margin-top: var(--spacing-md);
+}
+
+.cart-summary p {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color-dark);
+    margin: 0;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+    padding-top: var(--spacing-md);
+}
+
+/* Responsive Font Sizes */
+@media (max-width: 767px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+
+    .hero-section {
+        padding: var(--spacing-lg) 0;
+        min-height: 300px;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .products-section,
+    .categories-section,
+    .about-section,
+    .contact-section {
+        padding: var(--spacing-md) 0;
+    }
+
+    .footer-columns {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-column {
+        min-width: unset;
+        /* Премахва минималната ширина на мобилни */
+    }
+
+    .footer-column ul {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: var(--spacing-sm);
+    }
+
+    .modal-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .cart-summary p {
+        font-size: 1.2rem;
+    }
+
+    .modal-footer {
+        flex-direction: column;
+    }
+
+    .modal-footer .button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+        /* Една колона на много малки екрани */
+    }
+
+    .product-card .add-to-cart {
+        margin-left: auto;
+        margin-right: auto;
+        width: 90%;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-item-controls {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: var(--spacing-xs);
+    }
+
+    .cart-item-controls input[type="number"] {
+        width: 70px;
+    }
+}

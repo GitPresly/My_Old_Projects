@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>My First Website -Cheat Sheet</title>
+  </head>
+  <body>
+    <a href="Blog.html">Go To My Blog!</a>
+    
+    <!-- This is a comment -->
+
+    <!-- These are Headings in diffrent sizes -->
+        <h1>Heading ONE</h1>
+        <h2>Heading TWO</h2>
+        <h3>Heading THREE</h3>
+        <h4>Heading FOUR</h4>
+        <h5>Heading FIVE</h5>
+        <h6>Heading SIX</h6>
+
+    <!-- This is a paragraph -->
+    <p>
+        My First Paragraph
+    <p>
+
+    <!-- This is a paragraph containing a tag strong (bold) and tag em (itallic), also a link that sends you to a diffrent page (using target attribute) -->
+    <p>
+        <strong>Lorem</strong> <em>ipsum dolor sit</em>, amet consectetur adipisicing elit.
+        Excepturi tenetur eius ipsam velit voluptates, esse maiores mollitia libero repellat architecto
+        voluptatem dolorem quibusdam <a href="https://google.com" target="_blank"> rerum optio labore </a> magni sed 
+        placeat inventore!    
+    <p>
+
+        <!-- Unordered List -->
+    <ul>
+        <li className="items">List Item One</li>
+        <li className="items">List Item Two</li>
+        <li className="items">List Item Three</li>
+    </ul>
+
+    <!-- Ordered List -->
+    <ol>
+        <li className="items">List Item One</li>
+        <li className="items">List Item Two</li>
+        <li className="items">List Item Three</li>
+    </ol>
+    
+
+    <!-- Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Heading One</th>
+                <th>Heading Two</th>
+                <th>Heading Three</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Row One, Cell One</td>
+                <td>Row One, Cell Two</td>
+                <td>Row One, Cell Three</td>
+            </tr>
+            <tr>
+                <td>Row Two, Cell One</td>
+                <td>Row Two, Cell Two</td>
+                <td>Row Two, Cell Three</td>
+            </tr>
+            <tr>
+                <td>Row Three, Cell One</td>
+                <td>Row Three, Cell Two</td>
+                <td>Row Three, Cell Three</td>
+            </tr>
+    </table>
+
+    <!-- Line break -->
+    <br>
+    <!-- This makes the big horizontal line-->
+    <hr>
+    <br>
+
+    <!-- This is a primitive Form which has no function because it has to do with server based programming (ie. more files), in the action="" we need to put where this form will
+     get recorded, in which Date Base, also this will most likely be a separete component -->
+
+    <form action="" method=" =POST">
+
+        <div>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+        </div>
+        <br>
+
+        </div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+        <br>
+        <br>
+
+        </div >
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="2" placeholder="Enter your message"></textarea>
+        </div>
+        <br>
+        <br>
+        
+        </div >
+        <label for=""> Gender </label>
+        <select id="gender" name="gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="ERIS">ERIS</option>
+        </select>
+        </div>
+        <br>
+        <br>
+    
+        <div>
+            <label for="age">Age</label>
+            <input type="number" name="age" value="30">
+        </div>
+        <br>
+
+        <div>
+            <label for="birthday">Birthday</label>
+            <input type="date" name="birthday">
+        </div>
+        <br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- Button without function, need to use JavaScript -->
+    <button> Click Me! </button>
+    <br>
+    <br>
+
+    <!-- Image -->
+     <a href="LULULU.jpg">
+    <img src= "LULULU.jpg" alt="A cute cat" width="300" height="200">
+    </a>
+    <br>
+
+    <!-- Quotations -->
+
+    <!-- "cite" just shows from which site it is taken  -->
+     <blockquote cite="https://www.goodreads.com/quotes/1001-the-only-limit-to-our-realization-of-tomorrow-will-be-our">
+        <p>
+            <cite>"The only limit to our realization of tomorrow will be our doubts of today"</cite>
+        </p>
+        <footer>Franklin D. Roosevelt</footer>
+     </blockquote>
+     <br>
+
+    <!-- Abbreviation -->
+    <p>
+        <abbr title="Hypertext Markup Language"><cite>HTML</abbr></cite> is the standard <strong>markup</strong> language for creating web pages.
+    </p>
+
+    <!-- HTML5 Sematic Tags -->
+     <header></header>
+        <nav></nav>
+        <section></section>
+        <article></article>
+        <aside></aside>
+        <footer></footer>
+        
+    <div id="root"></div>
+    <div style="margin-top: 50rem"></div>
+
+  </body>
+</html>

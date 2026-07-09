@@ -1,0 +1,1103 @@
+/* --- Variables for Themes --- */
+:root {
+    /* Light Mode */
+    --primary-color: #007bff;
+    --primary-hover-color: #0056b3;
+    --secondary-color: #6c757d;
+    --secondary-hover-color: #5a6268;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --background-color: #f8f9fa;
+    /* Page background */
+    --card-background: #ffffff;
+    /* Card/Modal background */
+    --text-color: #343a40;
+    /* General text */
+    --light-border: #e9ecef;
+    --header-bg: #ffffff;
+    --header-text: var(--text-color);
+    --header-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --footer-bg: var(--dark-header-bg);
+    /* Use dark header for footer in light mode */
+    --footer-text: #fff;
+    --input-border: #ced4da;
+    --button-outline-border: #e9ecef;
+    --button-outline-text: var(--secondary-color);
+    --product-border: #dee2e6;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    --primary-color: #66b3ff;
+    /* Lighter blue for dark mode */
+    --primary-hover-color: #8cc6ff;
+    --secondary-color: #adb5bd;
+    /* Lighter grey */
+    --secondary-hover-color: #ced4da;
+    --success-color: #5cb85c;
+    --danger-color: #e06c75;
+    --background-color: #282c34;
+    /* Darker page background */
+    --card-background: #3a3f4a;
+    /* Darker card/modal background */
+    --text-color: #f8f9fa;
+    /* Lighter text */
+    --light-border: #495057;
+    --header-bg: #21252b;
+    --header-text: #f8f9fa;
+    --header-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --footer-bg: #21252b;
+    --footer-text: #adb5bd;
+    --input-border: #495057;
+    --button-outline-border: #495057;
+    --button-outline-text: var(--secondary-color);
+    --product-border: #495057;
+}
+
+/* --- Base Styles --- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    /* Модерен шрифт */
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Header and Navigation --- */
+.main-header {
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    padding: 15px 0;
+    box-shadow: var(--header-shadow);
+    transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.sticky-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 900;
+    /* Под модалите, но над останалото съдържание */
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--header-text);
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    transition: color 0.4s ease;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.main-nav ul li {
+    margin-left: 35px;
+}
+
+.main-nav ul li a {
+    color: var(--header-text);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.main-nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--primary-color);
+    transition: width 0.3s ease-out;
+}
+
+.main-nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+.main-nav ul li a:hover::after {
+    width: 100%;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--header-text);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.icon-btn:hover {
+    color: var(--primary-color);
+    background-color: rgba(0, 0, 0, 0.05);
+    /* subtle hover */
+}
+
+.cart-icon-container {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    color: var(--header-text);
+    padding: 5px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+
+.cart-icon-container:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.cart-icon {
+    font-size: 1.6rem;
+    margin-right: 8px;
+    color: var(--header-text);
+    transition: color 0.4s ease;
+}
+
+.cart-count {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-radius: 50%;
+    padding: 3px 8px;
+    font-size: 0.85rem;
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    min-width: 24px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-flex;
+    /* Use flex for icon alignment */
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    /* Space between icon and text */
+    padding: 12px 25px;
+    border-radius: 8px;
+    /* Slightly more rounded */
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-hover-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.btn-outline-secondary {
+    background-color: transparent;
+    color: var(--secondary-color);
+    border: 2px solid var(--button-outline-border);
+    box-shadow: none;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--button-outline-border);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none;
+    box-shadow: none;
+}
+
+/* --- Hero Carousel --- */
+.hero-carousel {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    /* Фиксирана височина за слайдера */
+    overflow: hidden;
+    margin-bottom: 50px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    background-color: var(--card-background);
+    /* fallback for empty slides */
+}
+
+.carousel-inner {
+    display: flex;
+    height: 100%;
+    transition: transform 0.6s ease-in-out;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    position: relative;
+}
+
+.carousel-slide::before {
+    /* Overlay for better text readability */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.carousel-slide-content {
+    position: relative;
+    /* Above the overlay */
+    z-index: 2;
+    padding: 0 40px;
+}
+
+.carousel-slide-content h2 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.carousel-slide-content p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+.carousel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    border: none;
+    padding: 15px 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 50;
+    transition: background-color 0.3s ease;
+}
+
+.carousel-control:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.carousel-control.prev {
+    left: 20px;
+}
+
+.carousel-control.next {
+    right: 20px;
+}
+
+.carousel-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 50;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.dot.active {
+    background-color: #fff;
+    transform: scale(1.2);
+}
+
+/* --- Product Section --- */
+.products-section {
+    padding: 40px 0;
+}
+
+.products-section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.8rem;
+    color: var(--text-color);
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.products-section h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: var(--primary-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.filter-sort-controls {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filter-group,
+.sort-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-sort-controls label {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.filter-sort-controls select {
+    padding: 10px 15px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 1rem;
+    min-width: 150px;
+    appearance: none;
+    /* Remove default arrow */
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%236c757d%22%3E%3Cpath%20d%3D%22M7%2010l5%205%205-5z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.filter-sort-controls select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--card-background);
+    border-radius: 12px;
+    /* По-заоблени ъгли */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    /* По-дълбока сянка */
+    border: 1px solid var(--product-border);
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    overflow: hidden;
+    /* За да не излиза сянката на изображението */
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    border-color: var(--primary-color);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: 200px;
+    /* Фиксирана височина */
+    object-fit: contain;
+    /* Запазва съотношението */
+    border-radius: 8px;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+    /* Леко увеличаване на изображението при ховър */
+}
+
+.product-card h3 {
+    margin: 10px 0;
+    color: var(--text-color);
+    font-size: 1.6rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.product-card:hover h3 {
+    color: var(--primary-color);
+}
+
+.product-card p {
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+    flex-grow: 1;
+    margin-bottom: 15px;
+}
+
+.product-card .price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+.product-card:hover .price {
+    color: var(--primary-hover-color);
+}
+
+.product-card .add-to-cart-btn {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 14px 0;
+    margin-top: auto;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    text-align: center;
+    padding: 40px 0;
+    margin-top: 60px;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* --- Modal Styles (General) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    width: 90%;
+    max-width: 700px;
+    /* Увеличена ширина */
+    transform: translateY(-50px);
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    opacity: 0;
+    color: var(--text-color);
+}
+
+.modal.active .modal-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    font-size: 2.2rem;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--danger-color);
+    transform: rotate(90deg);
+}
+
+.modal-content h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--text-color);
+    font-size: 2.2rem;
+}
+
+/* --- Cart Modal Specific Styles --- */
+.cart-modal-content {
+    max-width: 700px;
+}
+
+.cart-items {
+    max-height: 400px;
+    /* Още по-висока количка за повече продукти */
+    overflow-y: auto;
+    border-top: 1px solid var(--light-border);
+    border-bottom: 1px solid var(--light-border);
+    padding: 15px 0;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px dashed var(--light-border);
+    gap: 15px;
+    font-size: 1rem;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-image {
+    width: 80px;
+    /* По-голямо изображение в количката */
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.cart-item-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-item-details .item-name {
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 1.15rem;
+}
+
+.cart-item-details .item-price {
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+    margin-top: 5px;
+}
+
+.cart-item-quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.cart-item-quantity-controls button {
+    background-color: var(--light-border);
+    color: var(--text-color);
+    border: 1px solid var(--input-border);
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cart-item-quantity-controls button:hover {
+    background-color: #ddd;
+    border-color: #bbb;
+}
+
+.cart-item-quantity-controls input {
+    width: 50px;
+    text-align: center;
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+    padding: 6px 0;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    -moz-appearance: textfield;
+}
+
+.cart-item-quantity-controls input::-webkit-outer-spin-button,
+.cart-item-quantity-controls input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.cart-item-subtotal {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-left: 20px;
+    flex-shrink: 0;
+    min-width: 90px;
+    text-align: right;
+}
+
+.remove-from-cart-btn {
+    background-color: var(--danger-color);
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+    margin-left: 15px;
+    flex-shrink: 0;
+}
+
+.remove-from-cart-btn:hover {
+    background-color: #c82333;
+}
+
+.empty-cart-message {
+    text-align: center;
+    color: var(--secondary-color);
+    font-style: italic;
+    padding: 20px;
+    font-size: 1.1rem;
+}
+
+.cart-actions {
+    text-align: right;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--light-border);
+}
+
+.clear-cart-btn {
+    background-color: var(--danger-color);
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.clear-cart-btn:hover {
+    background-color: #c82333;
+}
+
+.cart-summary h3 {
+    color: var(--text-color);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* --- Product Details Modal Specific Styles --- */
+.product-details-modal-content {
+    max-width: 900px;
+    /* По-голям модал за детайли */
+    padding: 40px;
+}
+
+.product-details-container {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    /* Центриране по вертикала */
+}
+
+.product-details-image {
+    width: 50%;
+    max-width: 400px;
+    /* По-голямо изображение */
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.product-details-info {
+    flex-grow: 1;
+}
+
+.product-details-name {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.product-details-category {
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-details-description {
+    font-size: 1.15rem;
+    color: var(--text-color);
+    margin-bottom: 30px;
+}
+
+.product-details-price {
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: var(--text-color);
+    display: block;
+    margin-bottom: 30px;
+}
+
+.add-to-cart-details-btn {
+    width: auto;
+    padding: 15px 35px;
+    font-size: 1.3rem;
+}
+
+/* --- Notification Area --- */
+#notification-area {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+    /* Allow clicks through notifications */
+}
+
+.notification {
+    background-color: var(--success-color);
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: translateX(120%);
+    animation: slideIn 0.5s forwards, fadeOut 3.5s forwards 2.5s;
+    min-width: 280px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    pointer-events: auto;
+    /* Re-enable clicks on the notification itself */
+}
+
+.notification.error {
+    background-color: var(--danger-color);
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        display: none;
+    }
+}
+
+/* --- Add to cart fly animation --- */
+.fly-to-cart-animation {
+    position: fixed;
+    width: 50px;
+    /* Size of the flying clone */
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    opacity: 0.8;
+    z-index: 10000;
+    animation: flyToCart 1s forwards cubic-bezier(0.5, 0.2, 0.8, 0.8);
+    /* Adjusted timing func */
+    pointer-events: none;
+}
+
+@keyframes flyToCart {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate(calc(var(--target-x) - var(--initial-x))px, calc(var(--target-y) - var(--initial-y))px) scale(0.6);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(calc(var(--target-x) - var(--initial-x))px, calc(var(--target-y) - var(--initial-y))px) scale(0);
+        opacity: 0;
+    }
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .main-nav ul li {
+        margin-left: 20px;
+    }
+
+    .hero-carousel {
+        height: 350px;
+    }
+
+    .carousel-slide-content h2 {
+        font-size: 2.8rem;
+    }
+
+    .carousel-slide-content p {
+        font-size: 1.2rem;
+    }
+
+    .product-details-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .product-details-image {
+        width: 70%;
+        max-width: 300px;
+        margin-bottom: 20px;
+    }
+
+    .product-details-name {
+        font-size: 2.2rem;
+    }
+
+    .product-details-description {
+        font-size: 1rem;
+    }
+
+    .product-details-price {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .main-nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main-nav ul li {
+        margin: 0 10px 10px 10px;
+    }
+
+    .header-actions {
+        margin-top: 15px;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .hero-carousel {
+        height: 300px;
+        margin-bottom: 30px;
+    }
+
+    .carousel-slide-content h2 {
+        font-size: 2rem;
+    }
+
+    .carousel-slide-content p {
+        font-size: 1rem;
+    }
+
+    .carousel-control {
+        padding: 10px 12px;
+        font-size: 1.2rem;
+    }
+
+    .products-section h2 {
+        font-size: 2.2rem;
+    }
+
+    .filter-sort-controls {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .cart-item-details,
+    .cart-item-quantity-controls,
+    .cart-item-subtotal,
+    .remove-from-cart-btn {
+        width: 100%;
+        justify-content: center;
+        margin-left: 0;
+        margin-bottom: 8px;
+    }
+
+    .cart-item-image {
+        margin-bottom: 10px;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .product-details-modal-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.6rem;
+    }
+
+    .hero-carousel {
+        height: 250px;
+    }
+
+    .carousel-slide-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .carousel-slide-content p {
+        font-size: 0.9rem;
+    }
+
+    .notification {
+        min-width: unset;
+        width: calc(100% - 40px);
+        left: 20px;
+        right: 20px;
+    }
+}

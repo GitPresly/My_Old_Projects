@@ -1,0 +1,40 @@
+{
+    "products": [
+        {
+            "id": 1,
+            "name": "Смартфон",
+            "price": 999.99,
+            "categoryId": 1,
+            "imageUrl": "https://example.com/phone.jpg"
+        },
+        {
+            "id": 2,
+            "name": "Лаптоп",
+            "price": 2499.99,
+            "categoryId": 2,
+            "imageUrl": "https://example.com/laptop.jpg"
+        },
+        {
+            "id": 3,
+            "name": "Слушалки",
+            "price": 199.99,
+            "categoryId": 3,
+            "imageUrl": "https://example.com/headphones.jpg"
+        }
+    ],
+    "categories": [
+        {
+            "id": 1,
+            "name": "Телефони"
+        },
+        {
+            "id": 2,
+            "name": "Компютри"
+        },
+        {
+            "id": 3,
+            "name": "Аудио"
+        }
+    ],
+    "orders": []
+}

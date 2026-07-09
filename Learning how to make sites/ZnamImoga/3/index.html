@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модерен Онлайн Бутик</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body class="light-mode">
+    <header class="main-header sticky-header">
+        <div class="container">
+            <a href="#" class="logo">Moderna Магазин</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">Начало</a></li>
+                    <li><a href="#">Колекция</a></li>
+                    <li><a href="#">Новини</a></li>
+                    <li><a href="#">Контакти</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="cart-icon-container">
+                    <i class="fas fa-shopping-bag cart-icon"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-carousel">
+            <div class="carousel-inner">
+            </div>
+            <button class="carousel-control prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-control next"><i class="fas fa-chevron-right"></i></button>
+            <div class="carousel-dots"></div>
+        </section>
+
+        <section id="products" class="products-section container">
+            <h2>Нашите Продукти</h2>
+            <div class="filter-sort-controls">
+                <div class="filter-group">
+                    <label for="category-filter">Категория:</label>
+                    <select id="category-filter">
+                        <option value="all">Всички</option>
+                        <option value="electronics">Електроника</option>
+                        <option value="accessories">Аксесоари</option>
+                    </select>
+                </div>
+                <div class="sort-group">
+                    <label for="sort-by">Сортирай по:</label>
+                    <select id="sort-by">
+                        <option value="default">Подразбиране</option>
+                        <option value="price-asc">Цена (ниска > висока)</option>
+                        <option value="price-desc">Цена (висока > ниска)</option>
+                        <option value="name-asc">Име (А-Я)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="product-grid">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Модерен Онлайн Бутик. Всички права запазени.</p>
+        </div>
+    </footer>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content cart-modal-content">
+            <span class="close-button" data-modal="cart"><i class="fas fa-times"></i></span>
+            <h2>Вашата Количка</h2>
+            <div class="cart-items">
+                <p class="empty-cart-message">Количката е празна.</p>
+            </div>
+            <div class="cart-actions">
+                <button class="btn btn-secondary clear-cart-btn"><i class="fas fa-trash-alt"></i> Изчисти
+                    количката</button>
+            </div>
+            <div class="cart-summary">
+                <h3>Обща сума: $<span id="cart-total">0.00</span></h3>
+                <div class="modal-buttons">
+                    <button class="btn btn-outline-secondary continue-shopping-btn">Продължи пазаруването</button>
+                    <button class="btn btn-primary checkout-btn" disabled><i class="fas fa-credit-card"></i> Продължи
+                        към плащане</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="product-details-modal" class="modal">
+        <div class="modal-content product-details-modal-content">
+            <span class="close-button" data-modal="product-details"><i class="fas fa-times"></i></span>
+            <div class="product-details-container">
+                <img src="" alt="Product Image" class="product-details-image">
+                <div class="product-details-info">
+                    <h3 class="product-details-name"></h3>
+                    <p class="product-details-category"></p>
+                    <p class="product-details-description"></p>
+                    <span class="product-details-price"></span>
+                    <button class="btn btn-primary add-to-cart-details-btn"><i class="fas fa-cart-plus"></i> Добави в
+                        количката</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-area"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

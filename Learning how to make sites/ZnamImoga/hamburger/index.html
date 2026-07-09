@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моят Онлайн Магазин</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo">Моят Магазин</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">Начало</a></li>
+                    <li><a href="#">Продукти</a></li>
+                    <li><a href="#">Контакти</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon-container">
+                <i class="fas fa-shopping-cart cart-icon"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="products-section">
+            <h2>Нашите Продукти</h2>
+            <div class="product-list">
+                <div class="product-item" data-id="1" data-name="Слушалки" data-price="79.99"
+                    data-img="https://via.placeholder.com/100x75?text=Слушалки">
+                    <img src="https://via.placeholder.com/200x150?text=Слушалки" alt="Слушалки">
+                    <h3>Слушалки Pro</h3>
+                    <p>Отлично качество на звука.</p>
+                    <span class="price">$79.99</span>
+                    <button class="add-to-cart-btn">Добави в количката</button>
+                </div>
+
+                <div class="product-item" data-id="2" data-name="Смартфон" data-price="499.00"
+                    data-img="https://via.placeholder.com/100x75?text=Смартфон">
+                    <img src="https://via.placeholder.com/200x150?text=Смартфон" alt="Смартфон">
+                    <h3>Смартфон X</h3>
+                    <p>Високопроизводителен телефон.</p>
+                    <span class="price">$499.00</span>
+                    <button class="add-to-cart-btn">Добави в количката</button>
+                </div>
+
+                <div class="product-item" data-id="3" data-name="Клавиатура" data-price="55.50"
+                    data-img="https://via.placeholder.com/100x75?text=Клавиатура">
+                    <img src="https://via.placeholder.com/200x150?text=Клавиатура" alt="Клавиатура">
+                    <h3>Механична Клавиатура</h3>
+                    <p>Прецизно писане и гейминг.</p>
+                    <span class="price">$55.50</span>
+                    <button class="add-to-cart-btn">Добави в количката</button>
+                </div>
+
+                <div class="product-item" data-id="4" data-name="Мишка" data-price="29.99"
+                    data-img="https://via.placeholder.com/100x75?text=Мишка">
+                    <img src="https://via.placeholder.com/200x150?text=Мишка" alt="Мишка">
+                    <h3>Геймърска Мишка</h3>
+                    <p>Ергономичен дизайн.</p>
+                    <span class="price">$29.99</span>
+                    <button class="add-to-cart-btn">Добави в количката</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Вашата Количка</h2>
+            <div class="cart-items">
+                <p class="empty-cart-message">Количката е празна.</p>
+            </div>
+            <div class="cart-actions">
+                <button class="clear-cart-btn">Изчисти количката</button>
+            </div>
+            <div class="cart-summary">
+                <h3>Обща сума: $<span id="cart-total">0.00</span></h3>
+                <div class="modal-buttons">
+                    <button class="continue-shopping-btn">Продължи пазаруването</button>
+                    <button class="checkout-btn" disabled>Продължи към плащане</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

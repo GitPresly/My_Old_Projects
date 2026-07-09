@@ -1,0 +1,534 @@
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --background-color: #f4f4f4;
+    --text-color: #333;
+    --light-grey: #e9ecef;
+    --dark-grey: #343a40;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header and Navigation */
+.main-header {
+    background-color: var(--dark-grey);
+    color: #fff;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.main-nav ul li {
+    margin-left: 25px;
+}
+
+.main-nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.main-nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+.cart-icon-container {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    color: #fff;
+}
+
+.cart-icon {
+    font-size: 1.5rem;
+    margin-right: 5px;
+}
+
+.cart-count {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-radius: 50%;
+    padding: 2px 7px;
+    font-size: 0.8rem;
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 20px;
+    /* За да изглежда добре с двуцифрени числа */
+    text-align: center;
+}
+
+/* Product Section */
+.products-section {
+    padding: 40px 0;
+}
+
+.products-section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--dark-grey);
+    font-size: 2.2rem;
+}
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.product-item {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.product-item img {
+    max-width: 100%;
+    height: 150px;
+    /* Фиксирана височина за изображенията */
+    object-fit: contain;
+    /* За да не се изрязват изображенията */
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.product-item h3 {
+    margin: 10px 0;
+    color: var(--primary-color);
+    font-size: 1.4rem;
+}
+
+.product-item p {
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+    flex-grow: 1;
+    /* За да разтегне параграфа, ако е по-дълъг */
+    margin-bottom: 15px;
+}
+
+.product-item .price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--dark-grey);
+    margin-bottom: 15px;
+    display: block;
+    /* За да се изравни на отделен ред */
+}
+
+.add-to-cart-btn {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    width: 100%;
+    /* Да заема цялата ширина на продукта */
+}
+
+.add-to-cart-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* Modal Cart Styles */
+.modal {
+    display: none;
+    /* Скрий по подразбиране */
+    position: fixed;
+    /* Остава на едно място дори при скрол */
+    z-index: 1000;
+    /* Стои над всичко останало */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    /* Позволява скрол, ако съдържанието е голямо */
+    background-color: rgba(0, 0, 0, 0.6);
+    /* Полупрозрачен фон */
+    justify-content: center;
+    /* Центриране на съдържанието по хоризонтала */
+    align-items: center;
+    /* Центриране на съдържанието по вертикала */
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    max-width: 650px;
+    /* Увеличена ширина за по-добро разпределение */
+    width: 90%;
+    /* Адаптивна ширина */
+    animation: fadeIn 0.3s ease-out;
+    /* Анимация при отваряне */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-button {
+    color: var(--dark-grey);
+    font-size: 2rem;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--primary-color);
+}
+
+.modal-content h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--dark-grey);
+    font-size: 2rem;
+}
+
+.cart-items {
+    max-height: 300px;
+    /* Ограничава височината за скролиране */
+    overflow-y: auto;
+    /* Скролиране, ако има много елементи */
+    border-top: 1px solid var(--light-grey);
+    border-bottom: 1px solid var(--light-grey);
+    padding: 15px 0;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    /* Вертикално центриране */
+    justify-content: space-between;
+    /* Разпределение на съдържанието */
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--light-grey);
+    gap: 15px;
+    /* Разстояние между елементите */
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-image {
+    width: 60px;
+    /* Фиксирана ширина за изображението */
+    height: 45px;
+    /* Фиксирана височина за изображението */
+    object-fit: cover;
+    /* За да се запълни пространството */
+    border-radius: 4px;
+    flex-shrink: 0;
+    /* Да не се свива */
+}
+
+.cart-item-details {
+    flex-grow: 1;
+    /* Да заема наличното пространство */
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-item-details .item-name {
+    font-weight: bold;
+    color: var(--dark-grey);
+    font-size: 1.1rem;
+}
+
+.cart-item-details .item-price {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+    margin-top: 3px;
+}
+
+.cart-item-quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.cart-item-quantity-controls button {
+    background-color: var(--light-grey);
+    color: var(--text-color);
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cart-item-quantity-controls button:hover {
+    background-color: #ddd;
+    border-color: #bbb;
+}
+
+.cart-item-quantity-controls input {
+    width: 40px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 5px 0;
+    -moz-appearance: textfield;
+    /* За да скрие стрелките на number input във Firefox */
+}
+
+.cart-item-quantity-controls input::-webkit-outer-spin-button,
+.cart-item-quantity-controls input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.cart-item-subtotal {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    margin-left: 15px;
+    /* Разстояние от контролите за количество */
+    flex-shrink: 0;
+}
+
+.remove-from-cart-btn {
+    background-color: var(--danger-color);
+    color: #fff;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+    margin-left: 15px;
+    /* Разстояние от подсумата */
+    flex-shrink: 0;
+}
+
+.remove-from-cart-btn:hover {
+    background-color: #c82333;
+}
+
+/* Cart Actions (Clear Cart) */
+.cart-actions {
+    text-align: right;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.clear-cart-btn {
+    background-color: var(--danger-color);
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.clear-cart-btn:hover {
+    background-color: #c82333;
+}
+
+
+/* Cart Summary and Buttons */
+.cart-summary {
+    text-align: right;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--light-grey);
+}
+
+.cart-summary h3 {
+    color: var(--dark-grey);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    /* Изравнява бутоните вдясно */
+    gap: 15px;
+    /* Разстояние между бутоните */
+    margin-top: 20px;
+}
+
+.checkout-btn,
+.continue-shopping-btn {
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    border: none;
+}
+
+.checkout-btn {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.checkout-btn:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+.checkout-btn:disabled {
+    background-color: var(--secondary-color);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.continue-shopping-btn {
+    background-color: var(--secondary-color);
+    color: #fff;
+}
+
+.continue-shopping-btn:hover {
+    background-color: #5a6268;
+}
+
+.empty-cart-message {
+    text-align: center;
+    color: var(--secondary-color);
+    font-style: italic;
+    padding: 20px;
+    font-size: 1.1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .main-nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main-nav ul li {
+        margin: 0 10px 10px 10px;
+    }
+
+    .cart-icon-container {
+        margin-top: 15px;
+    }
+
+    .product-list {
+        grid-template-columns: 1fr;
+        /* Една колона на мобилни устройства */
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+        /* Позволява елементите да се пренареждат */
+        justify-content: center;
+        text-align: center;
+    }
+
+    .cart-item-details,
+    .cart-item-quantity-controls,
+    .cart-item-subtotal,
+    .remove-from-cart-btn {
+        width: 100%;
+        /* Всички елементи да заемат цялата ширина */
+        justify-content: center;
+        margin-left: 0;
+        margin-bottom: 5px;
+        /* Малко разстояние между тях */
+    }
+
+    .cart-item-image {
+        margin-bottom: 10px;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+        /* Бутоните да са един под друг */
+        gap: 10px;
+    }
+
+    .checkout-btn,
+    .continue-shopping-btn {
+        width: 100%;
+    }
+}
